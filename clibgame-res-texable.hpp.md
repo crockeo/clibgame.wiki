@@ -1,6 +1,6 @@
-# Documentation For `clibgame/res/texable.hpp`
+### Documentation For `clibgame/res/texable.hpp`
 
-### Texable
+#### Texable
 
 The Texable class (more of an interface) is meant to provide an API for which one can write generic rendering functionality upon. It should have all of the necessary information for the direct rendering of a texture-based datatype.
 
