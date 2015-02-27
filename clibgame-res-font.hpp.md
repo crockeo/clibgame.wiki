@@ -2,9 +2,13 @@
 
 #### FontLib
 
-`clibgame::FontLib::instance()`: Provides a singleton API to accessing an automatically created & destroyed `FT_Library`. It's provided in case a user requires TrueType functionality that's outside the Font class.
+The FontLib class is meant to provide a singleton instance to the `FT_Library` for FreeType.
+
+`clibgame::FontLib::instance()`: Provides a singleton API to accessing an automatically created & destroyed `FT_Library`. It's provided in case a user requires FreeType functionality that's outside the Font class.
 
 #### Font
+
+The Font class is meant to be a convenient container for a `.ttf` font loaded from the file system.
 
 `clibgame::Font::Font(std::string, int)`: This constructor takes a path to a `.ttf` as a string along with the font point.
 
