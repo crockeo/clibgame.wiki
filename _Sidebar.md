@@ -2,6 +2,8 @@
 
 ### Links
 
+Specific pieces of documentation. Information regarding content can be found on the home page.
+
 * [clibgame.hpp](http://github.com/crockeo/clibgame/wiki/clibgame.hpp)
 * [clibgame/delta.hpp](http://github.com/crockeo/clibgame/wiki/clibgame-delta.hpp)
 * [clibgame/ecp.hpp](http://github.com/crockeo/clibgame/wiki/clibgame-ecp.hpp)
