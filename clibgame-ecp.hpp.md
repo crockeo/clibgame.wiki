@@ -12,9 +12,9 @@
 
 `virtual std::string clibgame::Component::getName() const`: This should be implemented by any derived class. It should return a unique string that identifies this component relative to any other component.
 
-`virtual void clibgame::Component::init(GLFWwindow*, const ECP&, const Res&)`: This function should be implemented by any derived class. It is run once upon registering this component inside of an entity.
+`virtual void clibgame::Component::init(GLFWwindow*, const clibgame::ECP&, const clibgame::Res&)`: This function should be implemented by any derived class. It is run once upon registering this component inside of an entity.
 
-`virtual void clibgame::Component::update(GLFWwindow* const ECP&, float)`: This function is run every single update of the game. The provided `float` is the delta-step since the last update and this one. It is meant to be used to - as the name suggests - update a component.
+`virtual void clibgame::Component::update(GLFWwindow* const clibgame::ECP&, float)`: This function is run every single update of the game. The provided `float` is the delta-step since the last update and this one. It is meant to be used to - as the name suggests - update a component.
 
 `virtual void clibgame::Component::render() const`: This function is run every time the `ECP` is rendered. It is used to render a given component (if needed).
 
@@ -32,54 +32,28 @@
 
 `bool clibgame::Entity::hasComponent(std::string) const`: This function returns whether or not a component with a given identifier exists in this Entity.
 
-**TODO**: This stuff below a little later.
+`const clibgame::Component& clibgame::Entity::getComponent(std::string) const throw(std::runtime_error)`: This function attempts to find and dereference a component of a given name. If the component does not exist within this Entity, a `std::runtime_error` is thrown. If a component is found, a `const` reference is returned.
 
-        // Getting a const ref to a component from this entity.
-        const Component& getComponent(std::string) const throw(std::runtime_error);
+`clibgame::Component& clibgame::Entity::getComponent(std::string) throw(std::runtime_error)`: This method functions identically to the one above, only that it returns a non-`const` reference.
 
-        // Getting a ref to a component from the entity.
-        Component& getComponent(std::string) throw(std::runtime_error);
+`void clibgame::Entity::initComponents(GLFWwindow*, const clibgame::ECP&, const clibgame::Res&)`: This method is automatically called at the appropriate time when using it within an ECP. It calls the `init` function on every component registered to this Entity.
 
-        // Initializing the set of components in this Entity.
-        void initComponents(GLFWwindow*, const ECP&, const Res&);
+`void clibgame::Entity::updateComponents(GLFWwindow*, const clibgame::ECP&, float)`: This method functions much like the above - only it calls the `update` function on the components of this Entity.
 
-        // Updating the set of components.
-        void updateComponents(GLFWwindow*, const ECP&, float);
-
-        // Rendering the set of components.
-        void renderComponents() const;
-    };
+`void clibgame::Entity::renderComponents() const`: Again, much like both of the above functions this calls the `render` function on each of components in this Entity.
 
 #### ECP
 
-    class ECP {
-    private:
-        std::map<std::string, Entity> entities;
+`clibgame::ECP::ECP()`: Creating a new, empty entity component system.
 
-    public:
-        // Creating an empty ECP.
-        ECP();
+`void clibgame::ECP::addEntity(std::string, std::set<clibgame::Component*>)`: This method creates and adds a new entity with a given name and a set of components.
 
-        // Adding a new entity with a set of components.
-        void addEntity(std::string, std::set<Component*>);
+`void clibgame::ECP::addEntity(std::string)`: Much like the dichotomy between the two `Entity` constructors, this function adds a new Entity to the ECP without any initial components.
 
-        // Adding a new entity.
-        void addEntity(std::string);
+`bool clibgame::ECP::hasEntity(std::string) const`: This function returns whether or not this ECP contains an entity by the given name.
 
-        // Checking if this ECP contains an entity by a given name.
-        bool hasEntity(std::string) const;
+`const clibgame::Entity& getEntity(std::string) const throw(std::runtime_error)`: This function attempts to find and return a `const` reference to an entity. If no entity is found, it instead throws an `std::runtime_error`.
 
-        // Getting a const reference to an entity.
-        const Entity& getEntity(std::string) const throw(std::runtime_error);
+`clibgame::Entity& getEntity(std::string) throw(std::runtime_error)`: This method functions exactly as the above, only without the context of `const`.
 
-        // Getting a reference to an entity.
-        Entity& getEntity(std::string) throw(std::runtime_error);
-
-        // Initializing the set of entities.
-        void initEntities(GLFWwindow*, const Res&);
-
-        // Updating the set of entities.
-        void updateEntities(GLFWwindow*, float);
-
-        // Rendering the set of entities.
-        void renderEntities() const;
+`void clibgame::ECP::initEntities(GLFWwindow*, const clibgame::Res&)`, `void clibgame::ECP::updateEntities(GLFWwindow*, float)`, `void clibgame::ECP::renderEntities() const` all function like their cousins in `Entity` and `Component`. The difference between these and those lies only in the scope of the update. These set of functions call their corresponding methods on the `Entity`s contained in this `ECP`.
